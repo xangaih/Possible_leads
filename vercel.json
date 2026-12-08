@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd ui && npm ci",
+  "buildCommand": "cd ui && sed -i 's#http://localhost:8000#/api#' src/App.tsx && npm run build",
+  "outputDirectory": "ui/dist",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 300,
+      "includeFiles": "{pipeline/**,leads.json,business.json}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" }
+  ]
+}
