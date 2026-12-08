@@ -1,0 +1,5 @@
+# Python deps for the Vercel function in api/ (same as pipeline/requirements.txt + httpx)
+anthropic>=0.25.0
+python-dotenv>=1.0.0
+fastapi>=0.110.0
+httpx>=0.27.0
